@@ -1,0 +1,323 @@
+/* ========================================
+   NAVBAR CONTAINER
+   ======================================== */
+
+   .navbar {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    background: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    transition: all 0.3s ease;
+  }
+  
+  .navbar-scrolled {
+    background: rgba(26, 26, 46, 1);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+  }
+  
+  .navbar-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+  }
+  
+  /* ========================================
+     LOGO
+     ======================================== */
+  
+  .navbar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.3s ease;
+    z-index: 1001;
+  }
+  
+  .navbar-logo:hover {
+    transform: scale(1.05);
+  }
+  
+  .logo-icon {
+    font-size: 2rem;
+    animation: pulse 2s infinite;
+  }
+  
+  .logo-text {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+  }
+  
+  /* ========================================
+     NAVIGATION MENU
+     ======================================== */
+  
+  .navbar-menu {
+    display: flex;
+    list-style: none;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+  
+  .navbar-item {
+    position: relative;
+  }
+  
+  .navbar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  
+  .navbar-link::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+  }
+  
+  .navbar-link:hover {
+    color: white;
+    background: rgba(102, 126, 234, 0.1);
+  }
+  
+  .navbar-link:hover::before {
+    width: 80%;
+  }
+  
+  .navbar-link.active {
+    color: white;
+    background: rgba(102, 126, 234, 0.2);
+  }
+  
+  .navbar-link.active::before {
+    width: 80%;
+  }
+  
+  .link-icon {
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+  }
+  
+  .navbar-link:hover .link-icon {
+    transform: scale(1.2);
+  }
+  
+  /* ========================================
+     CTA BUTTON
+     ======================================== */
+  
+  .navbar-cta {
+    display: flex;
+    align-items: center;
+  }
+  
+  .cta-button {
+    padding: 0.75rem 1.75rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    white-space: nowrap;
+  }
+  
+  .cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+  }
+  
+  /* ========================================
+     MOBILE TOGGLE BUTTON
+     ======================================== */
+  
+  .navbar-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 1001;
+  }
+  
+  .toggle-bar {
+    width: 30px;
+    height: 3px;
+    background: white;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+  }
+  
+  .navbar-toggle.active .toggle-bar:nth-child(1) {
+    transform: rotate(45deg) translate(7px, 7px);
+  }
+  
+  .navbar-toggle.active .toggle-bar:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  
+  .navbar-toggle.active .toggle-bar:nth-child(3) {
+    transform: rotate(-45deg) translate(7px, -7px);
+  }
+  
+  /* ========================================
+     ANIMATIONS
+     ======================================== */
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* ========================================
+     RESPONSIVE DESIGN
+     ======================================== */
+  
+  @media (max-width: 968px) {
+    .navbar-container {
+      padding: 1rem 1.5rem;
+    }
+  
+    .navbar-toggle {
+      display: flex;
+    }
+  
+    .navbar-menu {
+      position: fixed;
+      top: 0;
+      right: -100%;
+      width: 70%;
+      max-width: 350px;
+      height: 100vh;
+      background: rgba(26, 26, 46, 0.98);
+      backdrop-filter: blur(10px);
+      flex-direction: column;
+      justify-content: flex-start;
+      padding: 6rem 2rem 2rem 2rem;
+      gap: 1rem;
+      transition: right 0.4s ease;
+      box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+      overflow-y: auto;
+    }
+  
+    .navbar-menu.active {
+      right: 0;
+      animation: slideDown 0.4s ease;
+    }
+  
+    .navbar-item {
+      width: 100%;
+    }
+  
+    .navbar-link {
+      width: 100%;
+      padding: 1rem 1.25rem;
+      justify-content: flex-start;
+      font-size: 1.1rem;
+    }
+  
+    .navbar-link::before {
+      display: none;
+    }
+  
+    .navbar-cta {
+      display: none;
+    }
+  
+    /* Add CTA to mobile menu */
+    .navbar-menu.active::after {
+      content: 'Get Started';
+      display: block;
+      margin-top: 1rem;
+      padding: 1rem 1.5rem;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      text-align: center;
+      border-radius: 50px;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .navbar-container {
+      padding: 0.75rem 1rem;
+    }
+  
+    .logo-text {
+      font-size: 1.25rem;
+    }
+  
+    .navbar-menu {
+      width: 85%;
+      max-width: none;
+      padding: 5rem 1.5rem 2rem 1.5rem;
+    }
+  }
+  
+  /* ========================================
+     ACCESSIBILITY
+     ======================================== */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .navbar,
+    .navbar-link,
+    .navbar-toggle,
+    .toggle-bar,
+    .navbar-menu {
+      transition: none;
+      animation: none;
+    }
+  }

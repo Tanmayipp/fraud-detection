@@ -1,0 +1,59 @@
+/* Upload.css */
+.upload-page {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  
+  .upload-page h2 {
+    color: #1a1a2e;
+  }
+  
+  .upload-box {
+    margin: 20px auto;
+    padding: 24px;
+    border: 1px solid rgba(255,255,255,0.5);
+    border-radius: 16px;
+    width: min(760px, 92%);
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .upload-box input {
+    margin: 10px 0;
+  }
+  
+  .upload-box button {
+    padding: 12px 22px;
+    background: var(--gradient-primary);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition: transform var(--transition-base), box-shadow var(--transition-base);
+  }
+  
+  .upload-box button:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .results table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  
+  .results thead tr {
+    background: #f5f7fa;
+  }
+  
+  .results th, .results td {
+    text-align: left;
+    padding: 12px 10px;
+    border-bottom: 1px solid #eef1f4;
+  }
+  
